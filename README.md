@@ -8,6 +8,10 @@
 ![Material UI](https://img.shields.io/badge/MUI-v7-007FFF?style=for-the-badge&logo=mui&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-7.x-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-8.x-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-3.x-231F20?style=for-the-badge&logo=apache-kafka&logoColor=white)
+![Eureka](https://img.shields.io/badge/Eureka-2.x-231F20?style=for-the-badge&logo=eureka&logoColor=white)
+![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-EB5424?style=for-the-badge&logo=oauth&logoColor=white)
+
 
 This repository contains a microservices-based application with a React frontend and Spring Boot backend services.
 
@@ -33,32 +37,39 @@ event_based_arch/
 
 All backend services are built with **Spring Boot 4.0.2** and **Spring Cloud 2025.1.0 (Oakwood)**.
 
-### [Discovery Service](file:///c:/Users/Prajyoth/Documents/GitHub/event_based_arch/BE/discovery-service)
+### [Discovery Service](BE/discovery-service)
+
 - **Port:** 8761
 - **Role:** Eureka Server for service registration and discovery.
 
-### [Gateway Service](file:///c:/Users/Prajyoth/Documents/GitHub/event_based_arch/BE/gateway-service)
+### [Gateway Service](BE/gateway-service)
+
 - **Port:** 8080
 - **Role:** API Gateway for routing requests. Acts as a Discovery Client.
 
-### [Login Service](file:///c:/Users/Prajyoth/Documents/GitHub/event_based_arch/BE/login-service)
+### [Login Service](BE/login-service)
 - **Port:** 2222
-- **Role:** [IAM] User authentication, authorization (OAuth2), and profile management.
+- **Role:** [IAM] User authentication, authorization (**OAuth 2.1**), and profile management.
+- **Features:** 
+  - Spring Authorization Server (OAuth 2.1 implementation).
+  - JWT-based authentication and token management.
+  - Role-based Access Control (RBAC).
 
-### [Admin Service](file:///c:/Users/Prajyoth/Documents/GitHub/event_based_arch/BE/admin-service)
+### [Admin Service](BE/admin-service)
 - **Role:** Handles administrative and management operations.
 
-### [Booking Service](file:///c:/Users/Prajyoth/Documents/GitHub/event_based_arch/BE/booking-service)
-- **Role:** Manages booking creation, updates, and tracking.
+### [Booking Service](BE/booking-service)
+- **Role:** Manages booking creation, updates, and tracking. Publishes booking events to Kafka for downstream processing.
 
-### [Search Service](file:///c:/Users/Prajyoth/Documents/GitHub/event_based_arch/BE/search-service)
+### [Search Service](BE/search-service)
 - **Role:** Provides search capabilities across the system.
 
 ---
 
 ## Frontend Application
 
-### [Booking System](file:///c:/Users/Prajyoth/Documents/GitHub/event_based_arch/FE/React/booking-system)
+### [Booking System](FE/React/booking-system)
+
 - **Technologies:** React 19, Vite, Material UI (MUI) v7, TypeScript, React Router 7.
 - **Responsibilities:** Interactive user interface for managing bookings and user authentication.
 
@@ -70,6 +81,7 @@ All backend services are built with **Spring Boot 4.0.2** and **Spring Cloud 202
 - Java 17+
 - Node.js (for frontend)
 - MySQL (for login-service)
+- Apache Kafka (for event-based communication)
 
 ### Running the Services
 1. **Start Discovery Service:** Navigate to `BE/discovery-service` and run `.\mvnw.cmd spring-boot:run`.
